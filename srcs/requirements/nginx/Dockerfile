@@ -1,11 +1,14 @@
-FROM debin:bookworm-slim
+FROM debian:bookworm-slim
 
-WORKDIR /app
+RUN apt-get update && \
+    apt-get install -y nginx && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
 
-COPY . .
+COPY html/ /var/www/html/
+COPY conf/default.conf /etc/nginx/conf.d/default.conf
 
-RUN apt install nginx
+EXPOSE 8080
 
-CMD ["systemctl ", "start nginx"] 
-CMD ["systemctl ", "enable nginx"] 
+CMD ["nginx", "-g", "daemon off;"]
 
