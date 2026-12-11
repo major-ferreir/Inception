@@ -1,5 +1,5 @@
 all:
-	docker compose -f /home/eferreir/Documents/Inception/srcs/docker-compose.yml up
+	docker compose -f ./srcs/docker-compose.yml up -d
 
 clean:
-	docker compose -f /home/eferreir/Documents/Inception/srcs/docker-compose.yml down
+	docker compose -f ./srcs/docker-compose.yml down
